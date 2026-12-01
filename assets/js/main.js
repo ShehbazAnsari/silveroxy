@@ -109,16 +109,21 @@ document.addEventListener('pointerdown', e => splash(e.clientX, e.clientY));
 
 // Page transition (water wipe between pages)
 const wave = document.querySelector('.page-wave');
-const openWave = () => wave && requestAnimationFrame(() => { wave.classList.remove('closing'); wave.classList.add('open'); });
+const openWave = () => { if (!wave) return;
+  wave.classList.remove('open'); wave.classList.add('closing');
+  requestAnimationFrame(() => requestAnimationFrame(() => { wave.classList.remove('closing'); wave.classList.add('open'); }));
+};
 openWave();
+// Back / forward: play the same opening animation again
 window.addEventListener('pageshow', e => { if (e.persisted) openWave(); });
+window.addEventListener('popstate', openWave);
 document.querySelectorAll('a[href$=".html"], a[href$=".html#order"]').forEach(a => a.addEventListener('click', e => {
   if (!wave || reduce || e.metaKey || e.ctrlKey || a.target === '_blank') return;
   const url = new URL(a.href, location.href);
   if (url.pathname === location.pathname && url.hash) return;
   e.preventDefault();
   wave.classList.remove('open'); wave.classList.add('closing');
-  setTimeout(() => { location.href = a.href; }, 650);
+  setTimeout(() => { location.href = a.href; }, 780);
 }));
 
 // Gentle parallax on the intro background
