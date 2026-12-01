@@ -73,3 +73,56 @@ if (form) form.addEventListener('submit', e => {
 });
 
 document.querySelectorAll('.year').forEach(y => y.textContent = new Date().getFullYear());
+
+// ===== v2 =====
+// Header turns solid after scrolling
+const nav = document.querySelector('.nav');
+const onScroll = () => nav && nav.classList.toggle('solid', window.scrollY > 40);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+// Close mobile menu after choosing a link
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => links && links.classList.remove('open')));
+
+// Water splash on every tap / click
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function splash(x, y) {
+  if (reduce) return;
+  const ring = document.createElement('span');
+  ring.className = 'splash-ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+  document.body.appendChild(ring); setTimeout(() => ring.remove(), 750);
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('span');
+    const s = 4 + Math.random() * 7;
+    d.className = 'splash-drop';
+    Object.assign(d.style, { width: s + 'px', height: s + 'px', left: x - s / 2 + 'px', top: y - s / 2 + 'px' });
+    document.body.appendChild(d);
+    const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3;
+    const dist = 30 + Math.random() * 60;
+    d.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.9)`, opacity: 1, offset: .55 },
+      { transform: `translate(${Math.cos(ang) * dist * 1.2}px,${Math.sin(ang) * dist + 50}px) scale(.3)`, opacity: 0 }
+    ], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => d.remove();
+  }
+}
+document.addEventListener('pointerdown', e => splash(e.clientX, e.clientY));
+
+// Page transition (water wipe between pages)
+const wave = document.querySelector('.page-wave');
+const openWave = () => wave && requestAnimationFrame(() => { wave.classList.remove('closing'); wave.classList.add('open'); });
+openWave();
+window.addEventListener('pageshow', e => { if (e.persisted) openWave(); });
+document.querySelectorAll('a[href$=".html"], a[href$=".html#order"]').forEach(a => a.addEventListener('click', e => {
+  if (!wave || reduce || e.metaKey || e.ctrlKey || a.target === '_blank') return;
+  const url = new URL(a.href, location.href);
+  if (url.pathname === location.pathname && url.hash) return;
+  e.preventDefault();
+  wave.classList.remove('open'); wave.classList.add('closing');
+  setTimeout(() => { location.href = a.href; }, 650);
+}));
+
+// Gentle parallax on the intro background
+const introBg = document.querySelector('.intro .bg');
+if (introBg && !reduce) window.addEventListener('scroll', () => {
+  introBg.style.translate = `0 ${window.scrollY * 0.25}px`;
+}, { passive: true });
