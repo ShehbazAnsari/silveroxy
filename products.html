@@ -76,8 +76,19 @@
 
 </main>
 <footer class="footer">
-  <div class="waves"><svg viewBox="0 24 150 28" preserveAspectRatio="none"><defs><path id="fw" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
-<g><use href="#fw" x="48" y="0" fill="rgba(6,24,74,.35)"/><use href="#fw" x="48" y="3" fill="rgba(6,24,74,.6)"/><use href="#fw" x="48" y="7" fill="#06184a"/></g></svg></div>
+  <div class="waves foot-waves"><svg viewBox="0 24 150 28" preserveAspectRatio="none"><defs>
+<path id="fw" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/>
+<path id="fl" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18" fill="none"/>
+<linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb8ff" stop-opacity=".35"/><stop offset="1" stop-color="#0a4fd1" stop-opacity=".2"/></linearGradient>
+<linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7dff" stop-opacity=".6"/><stop offset="1" stop-color="#003296" stop-opacity=".6"/></linearGradient>
+<linearGradient id="fg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5fe0"/><stop offset=".3" stop-color="#003296"/></linearGradient>
+</defs><g>
+<use href="#fw" x="48" y="-2" fill="url(#fg1)"/>
+<use href="#fw" x="48" y="2" fill="url(#fg2)"/>
+<use href="#fl" x="48" y="4.2" stroke="#f0005a" stroke-width=".35" class="wl"/>
+<use href="#fw" x="48" y="5" fill="url(#fg3)"/>
+<use href="#fl" x="48" y="5" stroke="rgba(255,255,255,.85)" stroke-width=".18" class="wl2"/>
+</g></svg></div>
   <div class="container footer-grid">
     <div>
       <img class="f-logo" src="assets/img/logo.png" alt="Silver Oxy">
