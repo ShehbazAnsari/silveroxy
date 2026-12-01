@@ -388,3 +388,29 @@ main{padding-top:0}
 .mfg-card{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
 .intro .caustics{opacity:.12}
 @media (max-width:760px){.ghost-bottle{top:36%}}
+
+/* ===== v4: sticker colours, clean ripple, logo inside block ===== */
+:root{--label:#003296;--label-hi:#0a4fd1;--rose:#f0005a;--ocean:#003296;--blue:#0a4fd1}
+.nav,.nav.solid{background:linear-gradient(90deg,#00287a 0%,#003296 45%,#0a4fd1 100%);border-bottom:3px solid var(--rose);box-shadow:0 10px 30px -18px rgba(0,20,80,.8)}
+.nav.solid{box-shadow:0 12px 34px -14px rgba(0,20,80,.9)}
+.nav-links a.active{color:var(--label)}
+.nav .nav-call{background:var(--rose);color:#fff;box-shadow:0 8px 20px -8px rgba(240,0,90,.8)}
+@media (max-width:760px){.nav-links{background:#003296;top:75px;border-bottom:3px solid var(--rose)}}
+.btn-primary{background:var(--rose);box-shadow:0 12px 30px -10px rgba(240,0,90,.65)}
+.marquee{background:var(--rose)}
+.eyebrow::before{background:var(--rose)}
+.intro{background:radial-gradient(900px 500px at 50% 0%,rgba(10,79,209,.6),transparent 65%),radial-gradient(700px 500px at 100% 100%,rgba(0,50,150,.8),transparent 60%),linear-gradient(180deg,#003296 0%,#00226e 55%,#00154a 100%)}
+.hero{background:radial-gradient(1200px 600px at 85% 10%,rgba(10,79,209,.6),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(0,50,150,.9),transparent 60%),linear-gradient(160deg,#003296 0%,#00226e 55%,#00154a 100%)}
+.page-hero{background:linear-gradient(160deg,#003296,#00154a)}
+.page-wave::before,.page-wave::after{background:linear-gradient(180deg,#0a4fd1,#003296 60%,#00226e)}
+.page-wave::before{border-right:3px solid var(--rose)}
+.page-wave::after{border-left:3px solid var(--rose)}
+.mfg-card .intro-logo-wrap{margin:.2rem 0 0}
+.mfg-card .intro-logo{width:min(250px,60vw);animation:none}
+.mfg-card .intro-sub{margin:.5rem 0 0;animation:none}
+.ripple{position:fixed;z-index:200;pointer-events:none;width:110px;height:110px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.85);
+  background:radial-gradient(circle,rgba(150,205,255,.18) 0%,rgba(150,205,255,.06) 55%,transparent 70%);
+  box-shadow:0 0 12px rgba(120,190,255,.45),inset 0 0 10px rgba(120,190,255,.35);
+  mix-blend-mode:screen}
+.splash-ring,.splash-drop{display:none}
