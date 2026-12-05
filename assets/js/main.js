@@ -4,8 +4,10 @@ const links = document.querySelector('.nav-links');
 if (btn) btn.addEventListener('click', () => links.classList.toggle('open'));
 
 // Bubbles in hero
+const isSmall = window.matchMedia('(max-width: 900px), (hover: none)').matches;
 document.querySelectorAll('.bubbles').forEach(box => {
-  for (let i = 0; i < 18; i++) {
+  if (isSmall) return;
+  for (let i = 0; i < 12; i++) {
     const s = document.createElement('span');
     const size = 6 + Math.random() * 22;
     s.style.width = s.style.height = size + 'px';
@@ -48,9 +50,9 @@ const lb = document.querySelector('.lightbox');
 if (lb) {
   const stage = lb.querySelector('.lb-stage');
   document.querySelectorAll('.g-item').forEach(it => it.addEventListener('click', () => {
-    const v = it.querySelector('video'), im = it.querySelector('img');
-    stage.innerHTML = v
-      ? `<video src="${v.dataset.src || v.src}" controls autoplay playsinline></video>`
+    const im = it.querySelector('img'), vsrc = im && im.dataset.video;
+    stage.innerHTML = vsrc
+      ? `<video src="${vsrc}" controls autoplay playsinline></video>`
       : `<img src="${im.src}" alt="${im.alt}">`;
     lb.classList.add('open');
   }));
@@ -88,7 +90,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function splash(x, y) {
   if (reduce) return;
   // Clean water ripple: three soft rings spreading out
-  [0, 120, 240].forEach((delay, k) => {
+  [0, 140].forEach((delay, k) => {
     const r = document.createElement('span');
     r.className = 'ripple';
     r.style.left = x + 'px'; r.style.top = y + 'px';
@@ -96,7 +98,7 @@ function splash(x, y) {
     r.animate([
       { transform: 'translate(-50%,-50%) scale(0)', opacity: .75 - k * .15 },
       { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }
-    ], { duration: 900, delay, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'both' }).onfinish = () => r.remove();
+    ], { duration: 700, delay, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'both' }).onfinish = () => r.remove();
   });
 }
 document.addEventListener('pointerdown', e => splash(e.clientX, e.clientY));
@@ -117,11 +119,24 @@ document.querySelectorAll('a[href*=".html"]').forEach(a => a.addEventListener('c
   if (url.pathname === location.pathname && url.hash) return;
   e.preventDefault();
   wave.classList.remove('open'); wave.classList.add('closing');
-  setTimeout(() => { location.href = a.href; }, 780);
+  setTimeout(() => { location.href = a.href; }, 420);
 }));
 
-// Gentle parallax on the intro background
-const introBg = document.querySelector('.intro .bg');
-if (introBg && !reduce) window.addEventListener('scroll', () => {
-  introBg.style.translate = `0 ${window.scrollY * 0.25}px`;
-}, { passive: true });
+
+// Videos play only while on screen (saves battery and keeps scrolling smooth)
+const vids = document.querySelectorAll('video.lazyvid');
+if (vids.length) {
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src) { v.src = v.dataset.src; }
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    } else if (!v.paused) v.pause();
+  }), { threshold: 0.25 });
+  vids.forEach(v => vio.observe(v));
+}
+// Stop animations when the tab is hidden
+document.addEventListener('visibilitychange', () => {
+  document.documentElement.classList.toggle('paused', document.hidden);
+  if (document.hidden) vids.forEach(v => v.pause());
+});

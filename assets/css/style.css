@@ -506,3 +506,35 @@ a.stat:hover .go{background:var(--rose);color:#fff}
     -webkit-mask:linear-gradient(90deg,transparent 0%,#000 24%,#000 76%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
     -webkit-mask-composite:source-in;mask-composite:intersect}
 }
+
+/* ===================== v8: PERFORMANCE ===================== */
+/* Cheap reveal: only opacity + transform (GPU), no blur */
+.reveal{filter:none!important;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{transform:none}
+@keyframes logoOut{from{opacity:0;transform:scale(1.2)}}
+@keyframes openUp{from{opacity:0;transform:scale(1.08)}}
+/* front screen: pre-blurred image instead of a live blur filter */
+.splash-bg::before{background:url(../img/splash-blur.jpg) center/cover!important;filter:none!important;transform:none!important}
+/* skip rendering off-screen sections until needed */
+section.block,.footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
+/* pause everything when the tab is hidden */
+html.paused *{animation-play-state:paused!important}
+.g-vid{cursor:pointer}
+.g-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(240,0,90,.92);color:#fff;display:grid;place-items:center;font-size:1.2rem;padding-left:4px;box-shadow:0 10px 24px -8px rgba(240,0,90,.8)}
+
+/* ---------- Phones & tablets: smooth first ---------- */
+@media (max-width:900px),(hover:none){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;mix-blend-mode:normal!important}
+  .intro .caustics,.bubbles,.nav .container::after,.shine{display:none!important}
+  .splash-bg,.splash-bg::before,.float-chip,.intro-logo-wrap::before,.p-visual img,.waves use,.foot-waves use,.scroll-cue .drop{animation:none!important}
+  .splash-bg{inset:0}
+  .nav,.nav.solid{box-shadow:none}
+  .mfg-card,.footer-grid>div,.licence-card{background:rgba(0,30,110,.35)}
+  .nav-links{background:#003296}
+  .footer::before{display:none}
+  .x-card img,.g-item img{transition:none}
+  .x-card:hover img,.g-item:hover img{transform:none}
+  .hero-frame{border-width:4px}
+  .ripple{box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
