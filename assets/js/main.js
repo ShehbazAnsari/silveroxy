@@ -111,7 +111,7 @@ openWave();
 // Back / forward: play the same opening animation again
 window.addEventListener('pageshow', e => { if (e.persisted) openWave(); });
 window.addEventListener('popstate', openWave);
-document.querySelectorAll('a[href$=".html"], a[href$=".html#order"]').forEach(a => a.addEventListener('click', e => {
+document.querySelectorAll('a[href*=".html"]').forEach(a => a.addEventListener('click', e => {
   if (!wave || reduce || e.metaKey || e.ctrlKey || a.target === '_blank') return;
   const url = new URL(a.href, location.href);
   if (url.pathname === location.pathname && url.hash) return;
